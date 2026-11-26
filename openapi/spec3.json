@@ -1,7 +1,7 @@
 {
   "openapi": "3.0.2",
   "info": {
-    "version": "1.0.0",
+    "version": "1.1.0",
     "title": "API Reference",
     "termsOfService": "https://qwilr.com/terms/",
     "contact": {
@@ -90,7 +90,7 @@
           {
             "name": "status",
             "in": "query",
-            "description": "Returns only the pages that have one of these [statuses](https://help.qwilr.com/article/578-dashboard-page-statuses). Give the statuses as a comma-separated list. `draft` selects the pages that you have not published. `live` and `accepting` are exclusive: `live` does not select a page that is `accepting`.",
+            "description": "Returns only the pages that have one of these [statuses](https://help.qwilr.com/article/578-dashboard-page-statuses). Give the statuses as a comma-separated list. `draft` selects the pages that you have not published, except the pages that are `awaiting_approval`. `live` and `accepting` are exclusive: `live` does not select a page that is `accepting`.",
             "style": "form",
             "explode": false,
             "allowReserved": true,
@@ -100,6 +100,7 @@
                 "type": "string",
                 "enum": [
                   "draft",
+                  "awaiting_approval",
                   "live",
                   "accepting",
                   "accepted",
@@ -1384,9 +1385,10 @@
           },
           "status": {
             "type": "string",
-            "description": "The [status](https://help.qwilr.com/article/578-dashboard-page-statuses) of the page. `accepting` means that some, but not all, of the accepters accepted the page.",
+            "description": "The [status](https://help.qwilr.com/article/578-dashboard-page-statuses) of the page. `accepting` means that some, but not all, of the accepters accepted the page. `awaiting_approval` means that the page is waiting for an approver. Only a page from a template that requires approval has this status.",
             "enum": [
               "draft",
+              "awaiting_approval",
               "live",
               "accepting",
               "accepted",
@@ -2727,9 +2729,10 @@
           },
           "status": {
             "type": "string",
-            "description": "The [status](https://help.qwilr.com/article/578-dashboard-page-statuses) of the page. `accepting` means that some, but not all, of the accepters accepted the page.",
+            "description": "The [status](https://help.qwilr.com/article/578-dashboard-page-statuses) of the page. `accepting` means that some, but not all, of the accepters accepted the page. `awaiting_approval` means that the page is waiting for an approver. Only a page from a template that requires approval has this status.",
             "enum": [
               "draft",
+              "awaiting_approval",
               "live",
               "accepting",
               "accepted",
